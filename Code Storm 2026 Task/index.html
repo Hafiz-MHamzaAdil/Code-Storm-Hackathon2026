@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAANI ALERT | Smart Water Management</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-droplet"></i></div>
+      <div><h2>PAANI<span>ALERT</span></h2><small>SMART WATER SYSTEM</small></div>
+    </div>
+    <nav>
+      <a href="#dashboard" class="nav-link active"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+      <a href="#map-section" class="nav-link"><i class="fa-solid fa-map-location-dot"></i> Live Map</a>
+      <a href="#report-section" class="nav-link"><i class="fa-solid fa-triangle-exclamation"></i> Report Issue</a>
+      <a href="#reports-section" class="nav-link"><i class="fa-solid fa-list-check"></i> All Reports</a>
+      <a href="#tanker-section" class="nav-link"><i class="fa-solid fa-truck-droplet"></i> Tanker Request</a>
+      <a href="#track-section" class="nav-link"><i class="fa-solid fa-magnifying-glass-location"></i> Track Report</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <i class="fa-solid fa-headset"></i>
+        <h3>Need help?</h3>
+        <p>Ask our water assistant for guidance.</p>
+        <button class="help-button" id="sidebarAI">Ask AI <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="user-profile">
+        <div class="avatar">PA</div>
+        <div><strong>Public User</strong><small>Community Portal</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-btn mobile-menu" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div><h1>Water Dashboard</h1><p>Monitor and report water issues in your area.</p></div>
+      </div>
+      <div class="top-actions">
+        <span class="live-status"><span></span> Demo dashboard</span>
+        <button class="icon-btn" id="themeToggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </header>
+
+    <section class="content" id="dashboard">
+      <div class="welcome">
+        <div><span class="eyebrow">COMMUNITY WATER MONITORING</span><h2>Every drop <span>matters.</span></h2>
+        <p>Report water problems, explore the map and stay informed.</p></div>
+        <div class="welcome-icon"><i class="fa-solid fa-water"></i></div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-clipboard-list"></i></div><div><p>Total reports</p><h2 id="totalReports">0</h2><small>Submitted on this device</small></div></article>
+        <article class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div><div><p>Pending reports</p><h2 id="pendingReports">0</h2><small>Awaiting review</small></div></article>
+        <article class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div><p>Resolved reports</p><h2 id="resolvedReports">0</h2><small>Marked resolved</small></div></article>
+        <article class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-truck-droplet"></i></div><div><p>Tanker requests</p><h2 id="tankerCount">0</h2><small>Saved requests</small></div></article>
+      </div>
+
+      <section class="section-card map-card" id="map-section">
+        <div class="section-heading">
+          <div><span class="eyebrow">EXPLORE YOUR CITY</span><h2>Interactive Water Map</h2><p>Explore sample issue locations or select a place to report a problem.</p></div>
+          <span class="map-live"><span></span> Interactive map</span>
+        </div>
+        <div class="map-toolbar">
+          <div class="map-legend">
+            <span><i class="dot red"></i> Leakage</span><span><i class="dot orange"></i> No water</span><span><i class="dot blue-dot"></i> Low pressure</span>
+          </div>
+          <div class="map-actions">
+            <button class="small-btn" id="locateBtn"><i class="fa-solid fa-location-crosshairs"></i> My location</button>
+            <button class="small-btn" id="mapViewBtn"><i class="fa-solid fa-layer-group"></i> Map view</button>
+          </div>
+        </div>
+        <div id="map"></div>
+        <div class="map-hint"><i class="fa-solid fa-circle-info"></i> Click anywhere on the map to select a report location.</div>
+      </section>
+
+      <div class="two-columns">
+        <section class="section-card" id="report-section">
+          <div class="section-heading compact"><div><span class="eyebrow">HELP YOUR COMMUNITY</span><h2>Report a Water Issue</h2></div><i class="fa-solid fa-file-circle-plus heading-icon"></i></div>
+          <form id="reportForm">
+            <label>Your name</label><input id="reportName" placeholder="Enter your name" required>
+            <label>Issue type</label>
+            <select id="issueType" required><option value="">Select issue</option><option>Water leakage</option><option>No water supply</option><option>Low water pressure</option><option>Dirty water</option><option>Broken pipeline</option><option>Other</option></select>
+            <label>Area / location</label><input id="reportArea" placeholder="e.g. Gulshan-e-Iqbal" required>
+            <label>Describe the problem</label><textarea id="reportDescription" rows="3" placeholder="Explain the issue..." required></textarea>
+            <div class="selected-location" id="selectedLocation">No map location selected</div>
+            <button class="primary-btn full-btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit report</button>
+          </form>
+        </section>
+
+        <section class="section-card" id="tanker-section">
+          <div class="section-heading compact"><div><span class="eyebrow">WATER DELIVERY</span><h2>Request a Water Tanker</h2></div><i class="fa-solid fa-truck-fast heading-icon"></i></div>
+          <form id="tankerForm">
+            <label>Your name</label><input id="tankerName" placeholder="Enter your name" required>
+            <label>Phone number</label><input id="tankerPhone" type="tel" placeholder="03XX XXXXXXX" required>
+            <label>Delivery area</label><input id="tankerArea" placeholder="Enter your area" required>
+            <label>Water requirement</label>
+            <select id="tankerSize" required><option value="">Select tanker size</option><option>Small tanker</option><option>Medium tanker</option><option>Large tanker</option></select>
+            <label>Additional details</label><textarea id="tankerDetails" rows="3" placeholder="Address or other details"></textarea>
+            <button class="primary-btn full-btn" type="submit"><i class="fa-solid fa-truck-droplet"></i> Send request</button>
+          </form>
+          <p class="notice"><i class="fa-solid fa-circle-info"></i> Demo only: this request is saved in your browser, not sent to a tanker company.</p>
+        </section>
+      </div>
+
+      <section class="section-card" id="reports-section">
+        <div class="section-heading">
+          <div><span class="eyebrow">COMMUNITY ACTIVITY</span><h2>Recent Water Reports</h2><p>Reports saved on this device.</p></div>
+          <div class="filter-row"><input id="searchReports" placeholder="Search reports..."><select id="filterReports"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="In Progress">In Progress</option><option value="Resolved">Resolved</option></select></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Report ID</th><th>Issue</th><th>Area</th><th>Date</th><th>Status</th></tr></thead><tbody id="reportsTable"><tr><td colspan="5" class="empty">No reports yet. Submit your first report.</td></tr></tbody></table></div>
+      </section>
+
+      <section class="section-card track-card" id="track-section">
+        <div><span class="eyebrow">CHECK YOUR SUBMISSION</span><h2>Track a Report</h2><p>Enter the report ID you received after submission.</p></div>
+        <form id="trackForm"><input id="trackId" placeholder="Example: PA-123456" required><button class="primary-btn" type="submit">Track <i class="fa-solid fa-arrow-right"></i></button></form>
+        <div id="trackResult" class="track-result"></div>
+      </section>
+
+      <footer>© 2026 PAANI ALERT · Smart water awareness platform · Demo project</footer>
+    </section>
+  </main>
+
+  <button class="sound-toggle" id="soundToggle"><i class="fa-solid fa-volume-xmark"></i><span>Water Sound OFF</span></button>
+  <button class="ai-float" id="aiOpen"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Ask AI</span></button>
+
+  <section class="ai-panel" id="aiPanel">
+    <div class="ai-header"><div class="ai-avatar"><i class="fa-solid fa-robot"></i></div><div><strong>Paani AI Assistant</strong><small><span></span> Demo assistant</small></div><button id="aiClose" class="ai-close"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="ai-messages" id="aiMessages"><div class="ai-message">Assalam-o-Alaikum! 👋 I'm your Paani Assistant. Ask me about reporting leaks, water conservation or using this dashboard.</div></div>
+    <div class="ai-suggestions"><button data-question="How do I report a leakage?">Report leakage</button><button data-question="How can I save water?">Save water</button></div>
+    <form id="aiForm" class="ai-input"><input id="aiText" placeholder="Ask me something..." autocomplete="off"><button type="submit"><i class="fa-solid fa-paper-plane"></i></button></form>
+    <p class="ai-disclaimer">Automated demo assistant · Not connected to a live AI service</p>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
